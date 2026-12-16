@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Field Study: Date Plan for Shravani</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-1: #fff5f7;
+      --bg-2: #fef6e4;
+      --bg-3: #f3e8ff;
+      --card: rgba(255, 255, 255, 0.92);
+      --ink: #23192d;
+      --muted: #675878;
+      --accent: #ff4d79;
+      --accent-dark: #e03460;
+      --accent-soft: rgba(255, 77, 121, 0.14);
+      --lavender: #7c5dfa;
+      --mint: #16a34a;
+      --border: rgba(35, 25, 45, 0.1);
+      --shadow: 0 24px 60px rgba(88, 36, 92, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100svh;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 18%, var(--bg-1) 0%, transparent 45%),
+        radial-gradient(circle at 88% 15%, var(--bg-3) 0%, transparent 48%),
+        radial-gradient(circle at 75% 88%, var(--bg-2) 0%, transparent 50%),
+        linear-gradient(135deg, #fff8fa 0%, #f9f5ff 55%, #fffaf0 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: max(14px, env(safe-area-inset-top)) 14px max(18px, env(safe-area-inset-bottom));
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .floating-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .heart-particle {
+      position: absolute;
+      bottom: -40px;
+      font-size: 18px;
+      opacity: 0.25;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(0.9);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.32;
+      }
+      85% {
+        opacity: 0.25;
+      }
+      100% {
+        transform: translateY(-110vh) rotate(24deg) scale(1.15);
+        opacity: 0;
+      }
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 630px;
+      background: var(--card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      padding: 24px 26px 30px;
+    }
+
+    .progress-wrap {
+      margin-bottom: 20px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 8px;
+      letter-spacing: 0.01em;
+    }
+
+    .progress-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .save-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--mint);
+      background: rgba(22, 163, 74, 0.1);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: opacity 0.25s ease;
+    }
+
+    .save-pill.saving {
+      color: var(--lavender);
+      background: rgba(124, 93, 250, 0.12);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: rgba(35, 25, 45, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 20%;
+      background: linear-gradient(90deg, var(--accent), var(--lavender));
+      border-radius: 999px;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .scene {
+      display: none;
+      animation: sceneEnter 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .scene.active {
+      display: block;
+    }
+
+    @keyframes sceneEnter {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      max-width: 100%;
+    }
+
+    h1, h2 {
+      font-family: "Fraunces", Georgia, serif;
+      line-height: 1.22;
+      color: var(--ink);
+      margin-bottom: 10px;
+      overflow-wrap: break-word;
+    }
+
+    h1 {
+      font-size: clamp(1.55rem, 6.2vw, 2.15rem);
+    }
+
+    h2 {
+      font-size: clamp(1.32rem, 5.2vw, 1.75rem);
+    }
+
+    .lead {
+      font-size: clamp(0.92rem, 3.8vw, 0.98rem);
+      line-height: 1.6;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .fact-callout {
+      background: linear-gradient(135deg, rgba(124, 93, 250, 0.09), rgba(255, 77, 121, 0.09));
+      border-left: 3.5px solid var(--lavender);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .gif-frame {
+      width: 100%;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #fdf2f6;
+      margin-bottom: 16px;
+    }
+
+    .gif-frame img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .spot-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .spot-card {
+      text-align: left;
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 15px;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-height: 124px;
+    }
+
+    .spot-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 77, 121, 0.45);
+      box-shadow: 0 12px 24px rgba(255, 77, 121, 0.1);
+    }
+
+    .spot-card.selected {
+      border-color: var(--accent);
+      background: linear-gradient(180deg, #fff8fa 0%, #ffffff 100%);
+      box-shadow: 0 14px 28px rgba(255, 77, 121, 0.16);
+    }
+
+    .spot-emoji {
+      font-size: 24px;
+    }
+
+    .spot-title {
+      font-weight: 700;
+      font-size: 15.5px;
+      color: var(--ink);
+    }
+
+    .spot-sub {
+      font-size: 12.8px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .option-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .option-pill {
+      text-align: left;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 15px;
+      font-size: 13.8px;
+      line-height: 1.45;
+      font-weight: 500;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      min-height: 48px;
+    }
+
+    .option-pill:hover {
+      border-color: rgba(124, 93, 250, 0.45);
+      background: #faf7ff;
+    }
+
+    .option-pill.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-weight: 600;
+    }
+
+    textarea, input[type="text"] {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 15px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--ink);
+      background: #ffffff;
+      margin-bottom: 14px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    textarea {
+      min-height: 84px;
+      resize: vertical;
+    }
+
+    textarea:focus, input[type="text"]:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(255, 77, 121, 0.12);
+    }
+
+    .action-stage {
+      position: relative;
+      min-height: 124px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+      padding: 14px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px dashed rgba(255, 77, 121, 0.3);
+      overflow: hidden;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 12px 20px;
+      min-height: 46px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #ff758f);
+      color: #ffffff;
+      box-shadow: 0 10px 24px rgba(255, 77, 121, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(255, 77, 121, 0.38);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      background: rgba(35, 25, 45, 0.07);
+      color: var(--ink);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(35, 25, 45, 0.12);
+    }
+
+    .btn-no {
+      background: #ffffff;
+      color: var(--muted);
+      border: 1.5px solid rgba(35, 25, 45, 0.16);
+      box-shadow: 0 6px 16px rgba(35, 25, 45, 0.08);
+      user-select: none;
+      touch-action: none;
+      z-index: 5;
+      min-width: 72px;
+      transition: left 0.15s ease-out, top 0.15s ease-out, transform 0.15s ease-out;
+    }
+
+    .no-tease {
+      width: 100%;
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--accent-dark);
+      min-height: 20px;
+      margin-top: 8px;
+      padding: 0 6px;
+    }
+
+    .nav-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .summary-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 15px 16px;
+      margin-bottom: 16px;
+      display: grid;
+      gap: 10px;
+      font-size: 13.5px;
+    }
+
+    .summary-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 9px;
+      border-bottom: 1px dashed rgba(35, 25, 45, 0.08);
+    }
+
+    .summary-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .summary-label {
+      color: var(--muted);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .summary-val {
+      color: var(--ink);
+      font-weight: 700;
+      text-align: right;
+      overflow-wrap: anywhere;
+    }
+
+    .status-msg {
+      margin-top: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-align: center;
+      line-height: 1.45;
+    }
+
+    .status-msg.error {
+      color: #dc2626;
+    }
+
+    .status-msg.success {
+      color: var(--mint);
+    }
+
+    /* Mobile-specific refinements */
+    @media (max-width: 560px) {
+      .app-shell {
+        padding: 18px 15px 22px;
+        border-radius: 22px;
+      }
+
+      .gif-frame img {
+        height: 180px;
+      }
+
+      .spot-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .spot-card {
+        min-height: auto;
+        padding: 13px 14px;
+        flex-direction: row;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .spot-emoji {
+        font-size: 28px;
+        flex-shrink: 0;
+      }
+
+      .spot-card > span:not(.spot-emoji) {
+        display: block;
+      }
+
+      .spot-text {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+      }
+
+      .action-stage {
+        min-height: 146px;
+      }
+
+      .btn {
+        padding: 11px 16px;
+        font-size: 14px;
+      }
+
+      textarea, input[type="text"] {
+        font-size: 16px; /* Prevents mobile browser zoom on input focus */
+        padding: 12px 14px;
+      }
+
+      .summary-item {
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .summary-val {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-hearts" id="floatingHearts"></div>
+
+  <main class="app-shell">
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="stepLabel">Chapter 1 of 5 • Opening Case File</span>
+        <div class="progress-right">
+          <span class="save-pill" id="savePill">● Auto-save ready</span>
+          <span id="stepPercent">20%</span>
+        </div>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <!-- SCENE 1: Intro + Runaway No -->
+    <section class="scene active" id="scene-1">
+      <div class="badge">🧠 Special Case File • Shravani, Cute Psychologist</div>
+      <h1>Hey Shravani, cute psychologist — can I take you out on a date?</h1>
+      <p class="lead">
+        I've been wanting to ask you properly. Consider this an unofficial field experiment where you pick our first stop, answer a quick brain-glitch question.
+      </p>
+
+      <div class="gif-frame">
+        <img
+          src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNnh1eWZ3OHFmaG9pY3p5bXJ3c3l0M2R3c3l0M2R3c3l0M2R3/3oriO0OEd9QIDdllqo/giphy.gif"
+          alt="Cute nervous kitten looking hopeful"
+        />
+      </div>
+
+      <div class="action-stage" id="runawayArena">
+        <button type="button" class="btn btn-primary" id="yesBtn">Yes, obviously! 💕</button>
+        <button type="button" class="btn btn-no" id="noBtn" tabindex="-1" aria-disabled="true">No</button>
+      </div>
+      <div class="no-tease" id="noTease">Hint: The "No" button has a strong flight response.</div>
+    </section>
+
+    <!-- SCENE 2: First Stop Choice (The Balance Brew vs Kimling's) -->
+    <section class="scene" id="scene-2">
+      <div class="badge">📍 Chapter 2 • First Stop Decision</div>
+      <h2>What should we do first?</h2>
+      <p class="lead">
+        Every great storyline needs a setting. Do we start with coffee and easy talk at The Balance Brew, or go straight for Asian food at Kimling's?
+      </p>
+
+      <div class="gif-frame">
+        <img
+          src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExb2R5c2J3c3l0M2R3c3l0M2R3c3l0M2R3/l0HlBO7eyXzSZkJri/giphy.gif"
+          alt="Cute excited bear thinking about food and coffee"
+        />
+      </div>
+
+      <div class="spot-grid" id="spotGrid">
+        <button type="button" class="spot-card" data-spot="The Balance Brew">
+          <span class="spot-emoji">☕</span>
+          <span class="spot-text">
+            <span class="spot-title">The Balance Brew</span>
+            <span class="spot-sub">Coffee first — relaxed energy, good drinks, and plenty of time to talk.</span>
+          </span>
+        </button>
+
+        <button type="button" class="spot-card" data-spot="Kimling's">
+          <span class="spot-emoji">🥢</span>
+          <span class="spot-text">
+            <span class="spot-title">Kimling's</span>
+            <span class="spot-sub">Asian food first — great flavors, shared bites, and zero empty-stomach stress.</span>
+          </span>
+        </button>
+      </div>
+
+      <div class="nav-row">
+        <button type="button" class="btn btn-secondary" onclick="goToScene(1)">← Back</button>
+        <button type="button" class="btn btn-primary" id="nextFromSpot">Save & Continue →</button>
+      </div>
+    </section>
+
+    <!-- SCENE 3: The Tetris Effect Question -->
+    <section class="scene" id="scene-3">
+      <div class="badge">🧩 Chapter 3 • The Tetris Effect</div>
+      <h2>What's going to live rent-free in your head?</h2>
+
+      <div class="fact-callout">
+        <strong>Wild psych phenomenon:</strong> The <em>Tetris Effect</em> happens when you spend so much time on something that your brain starts seeing patterns of it everywhere in real life.
+      </div>
+
+      <p class="lead">
+        After we hang out, what's the one thing your brain is definitely going to keep replaying?
+      </p>
+
+      <div class="gif-frame">
+        <img
+          src="https://media0.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3OGNhMHJxZTRpdmpmOGpyY2pxdGlibG9yaHNtbnRrYjN2Z3RiZHoxbSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/pY8jLmZw0ElqvVeRH4/giphy.webp"
+          alt="Cute thinking and observing gif"
+        />
+      </div>
+
+      <div class="option-list" id="tetrisOptions">
+        <button type="button" class="option-pill" data-tetris="Whatever ridiculous inside joke we accidentally invent">
+          Whatever ridiculous inside joke we accidentally invent
+        </button>
+        <button type="button" class="option-pill" data-tetris="Rating the Balance Brew / Kimling's vibe like a food critic">
+          Rating the Balance Brew / Kimling's vibe like a food critic
+        </button>
+        <button type="button" class="option-pill" data-tetris="Wondering how many guys actually code a whole website for a first date">
+          Wondering how many guys actually code a whole website for a first date
+        </button>
+        <button type="button" class="option-pill" data-tetris="Already plotting the rematch with Shravani">
+          Already plotting the rematch with Shravani
+        </button>
+      </div>
+
+      <input
+        type="text"
+        id="customTetrisInput"
+        placeholder="Or drop your own prediction here (optional)..."
+      />
+
+      <div class="nav-row">
+        <button type="button" class="btn btn-secondary" onclick="goToScene(2)">← Back</button>
+        <button type="button" class="btn btn-primary" id="nextFromPsych">Save & Continue →</button>
+      </div>
+    </section>
+
+    <!-- SCENE 4: Vibe & Note -->
+    <section class="scene" id="scene-4">
+      <div class="badge">💌 Chapter 4 • Plot Twist & Note</div>
+      <h2>Any special requests for the storyline?</h2>
+      <p class="lead">
+        Drop a good day or mood for you, plus a note if you want. Clicking next saves this chapter right away.
+      </p>
+
+      <div class="gif-frame">
+        <img
+          src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM2R3c3l0M2R3c3l0M2R3c3l0/MDJ9IbxxvDUQM/giphy.gif"
+          alt="Cute cat sending hearts gif"
+        />
+      </div>
+
+      <label for="vibeInput" style="display:block; font-size:13.5px; font-weight:600; margin-bottom:6px;">
+        Best day or mood for you?
+      </label>
+      <input
+        type="text"
+        id="vibeInput"
+        placeholder="e.g., Friday evening, relaxed & playful..."
+      />
+
+      <label for="noteInput" style="display:block; font-size:13.5px; font-weight:600; margin-bottom:6px;">
+        A note for me (optional)
+      </label>
+      <textarea
+        id="noteInput"
+        placeholder="Write anything here..."
+      ></textarea>
+
+      <div class="nav-row">
+        <button type="button" class="btn btn-secondary" onclick="goToScene(3)">← Back</button>
+        <button type="button" class="btn btn-primary" id="nextFromNote">Save & Review →</button>
+      </div>
+    </section>
+
+    <!-- SCENE 5: Confirm & Final Save -->
+    <section class="scene" id="scene-5">
+      <div class="badge">🎉 Final Chapter • Everything Saved</div>
+      <h2>Your answers have been saved step-by-step</h2>
+      <p class="lead">
+        Every chapter already sent a live update. Hit final lock-in below to send the complete summary too.
+      </p>
+
+      <div class="summary-box">
+        <div class="summary-item">
+          <span class="summary-label">Date Invite</span>
+          <span class="summary-val" id="sumInvite">Said Yes! 💕</span>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">First Stop</span>
+          <span class="summary-val" id="sumSpot">The Balance Brew</span>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">Tetris Effect</span>
+          <span class="summary-val" id="sumTetris">—</span>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">Day / Vibe</span>
+          <span class="summary-val" id="sumVibe">—</span>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">Shravani's Note</span>
+          <span class="summary-val" id="sumNote">—</span>
+        </div>
+      </div>
+
+      <div class="nav-row">
+        <button type="button" class="btn btn-secondary" onclick="goToScene(4)">← Back</button>
+        <button type="button" class="btn btn-primary" id="finalConfirmBtn">Lock It In ✨</button>
+      </div>
+
+      <div class="status-msg" id="statusMsg"></div>
+    </section>
+  </main>
+
+  <script>
+    const FORMSPREE_URL = "https://formspree.io/f/mzeggwnb";
+    const sessionId = "date_shravani_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+
+    const state = {
+      currentScene: 1,
+      saidYes: false,
+      firstSpot: "The Balance Brew",
+      tetrisChoice: "Whatever ridiculous inside joke we accidentally invent",
+      customTetris: "",
+      vibe: "",
+      note: "",
+      noDodges: 0
+    };
+
+    const sceneMeta = {
+      1: { label: "Chapter 1 of 5 • Opening Case File", pct: 20 },
+      2: { label: "Chapter 2 of 5 • First Stop Decision", pct: 40 },
+      3: { label: "Chapter 3 of 5 • The Tetris Effect", pct: 60 },
+      4: { label: "Chapter 4 of 5 • Plot Twist & Note", pct: 80 },
+      5: { label: "Chapter 5 of 5 • Everything Saved", pct: 100 }
+    };
+
+    const savePill = document.getElementById("savePill");
+
+    function getCombinedTetris() {
+      return state.customTetris.trim()
+        ? `${state.tetrisChoice} | Custom note: ${state.customTetris.trim()}`
+        : state.tetrisChoice;
+    }
+
+    async function saveCheckpoint(checkpointName) {
+      savePill.textContent = "↻ Saving...";
+      savePill.className = "save-pill saving";
+
+      const payload = {
+        subject_name: "Shravani",
+        session_id: sessionId,
+        checkpoint: checkpointName,
+        saved_at: new Date().toISOString(),
+        date_response: state.saidYes ? "Yes" : "Not yet",
+        first_stop: state.firstSpot,
+        tetris_effect_answer: getCombinedTetris(),
+        preferred_day_or_vibe: state.vibe.trim() || "Not entered yet",
+        note_for_me: state.note.trim() || "None yet",
+        no_button_dodges: state.noDodges
+      };
+
+      try {
+        const res = await fetch(FORMSPREE_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        if (!res.ok) throw new Error("Save failed");
+        savePill.textContent = "✓ Saved live";
+        savePill.className = "save-pill";
+        return true;
+      } catch (err) {
+        savePill.textContent = "! Offline / Retry on next step";
+        savePill.className = "save-pill";
+        return false;
+      }
+    }
+
+    function goToScene(num) {
+      document.querySelectorAll(".scene").forEach((s) => s.classList.remove("active"));
+      const target = document.getElementById(`scene-${num}`);
+      if (!target) return;
+      target.classList.add("active");
+      state.currentScene = num;
+
+      const meta = sceneMeta[num];
+      document.getElementById("stepLabel").textContent = meta.label;
+      document.getElementById("stepPercent").textContent = `${meta.pct}%`;
+      document.getElementById("progressFill").style.width = `${meta.pct}%`;
+
+      if (num === 1) {
+        resetNoButtonPosition();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Runaway "No" button logic
+    const arena = document.getElementById("runawayArena");
+    const noBtn = document.getElementById("noBtn");
+    const noTease = document.getElementById("noTease");
+
+    const teaseLines = [
+      "Nice try, Shravani! That button has commitment issues.",
+      "Oops, it slipped away again!",
+      "Even your psychology instincts know 'Yes' is better.",
+      "No is out of office today. Try the pink button!",
+      "Dodged again! The 'Yes' button is right there."
+    ];
+
+    function moveNoButton() {
+      const arenaRect = arena.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+      const pad = 10;
+
+      const maxX = Math.max(pad, arenaRect.width - btnRect.width - pad);
+      const maxY = Math.max(pad, arenaRect.height - btnRect.height - pad);
+
+      let nextX = pad + Math.random() * (maxX - pad);
+      let nextY = pad + Math.random() * (maxY - pad);
+
+      // Avoid landing directly on top of the Yes button if possible
+      const yesRect = document.getElementById("yesBtn").getBoundingClientRect();
+      const yesLeft = yesRect.left - arenaRect.left;
+      const yesTop = yesRect.top - arenaRect.top;
+      const overlapsYes =
+        nextX < yesLeft + yesRect.width + 8 &&
+        nextX + btnRect.width + 8 > yesLeft &&
+        nextY < yesTop + yesRect.height + 8 &&
+        nextY + btnRect.height + 8 > yesTop;
+
+      if (overlapsYes && maxY - pad > btnRect.height + 12) {
+        nextY = nextY < arenaRect.height / 2
+          ? Math.min(maxY, yesTop + yesRect.height + 10)
+          : Math.max(pad, yesTop - btnRect.height - 10);
+      }
+
+      noBtn.style.position = "absolute";
+      noBtn.style.left = `${Math.round(nextX)}px`;
+      noBtn.style.top = `${Math.round(nextY)}px`;
+
+      state.noDodges += 1;
+      noTease.textContent = teaseLines[state.noDodges % teaseLines.length];
+    }
+
+    function resetNoButtonPosition() {
+      noBtn.style.position = "relative";
+      noBtn.style.left = "auto";
+      noBtn.style.top = "auto";
+    }
+
+    noBtn.addEventListener("pointerenter", moveNoButton);
+    noBtn.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      moveNoButton();
+    });
+    noBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      moveNoButton();
+    });
+
+    // Chapter 1 -> save & go to Chapter 2
+    document.getElementById("yesBtn").addEventListener("click", async () => {
+      state.saidYes = true;
+      goToScene(2);
+      await saveCheckpoint("chapter_1_said_yes");
+    });
+
+    // Chapter 2 spot selection + immediate save on click & next
+    document.querySelectorAll(".spot-card").forEach((card) => {
+      card.addEventListener("click", async () => {
+        document.querySelectorAll(".spot-card").forEach((c) => c.classList.remove("selected"));
+        card.classList.add("selected");
+        state.firstSpot = card.dataset.spot;
+        await saveCheckpoint("chapter_2_spot_selected");
+      });
+    });
+    document.querySelector(".spot-card").classList.add("selected");
+
+    document.getElementById("nextFromSpot").addEventListener("click", async () => {
+      goToScene(3);
+      await saveCheckpoint("chapter_2_confirmed");
+    });
+
+    // Chapter 3 Tetris Effect selection + immediate save
+    document.querySelectorAll(".option-pill").forEach((pill, idx) => {
+      if (idx === 0) pill.classList.add("selected");
+      pill.addEventListener("click", async () => {
+        document.querySelectorAll(".option-pill").forEach((p) => p.classList.remove("selected"));
+        pill.classList.add("selected");
+        state.tetrisChoice = pill.dataset.tetris;
+        await saveCheckpoint("chapter_3_tetris_selected");
+      });
+    });
+
+    document.getElementById("customTetrisInput").addEventListener("input", (e) => {
+      state.customTetris = e.target.value;
+    });
+
+    document.getElementById("nextFromPsych").addEventListener("click", async () => {
+      state.customTetris = document.getElementById("customTetrisInput").value;
+      goToScene(4);
+      await saveCheckpoint("chapter_3_confirmed");
+    });
+
+    // Chapter 4 vibe & note -> save & prepare summary
+    document.getElementById("vibeInput").addEventListener("input", (e) => {
+      state.vibe = e.target.value;
+    });
+    document.getElementById("noteInput").addEventListener("input", (e) => {
+      state.note = e.target.value;
+    });
+
+    function refreshSummaryUI() {
+      document.getElementById("sumInvite").textContent = state.saidYes ? "Said Yes! 💕" : "Not yet";
+      document.getElementById("sumSpot").textContent = state.firstSpot;
+      document.getElementById("sumTetris").textContent = getCombinedTetris();
+      document.getElementById("sumVibe").textContent = state.vibe.trim() || "Flexible / Open";
+      document.getElementById("sumNote").textContent = state.note.trim() || "No extra note";
+    }
+
+    document.getElementById("nextFromNote").addEventListener("click", async () => {
+      state.vibe = document.getElementById("vibeInput").value;
+      state.note = document.getElementById("noteInput").value;
+      refreshSummaryUI();
+      document.getElementById("statusMsg").textContent = "";
+      document.getElementById("statusMsg").className = "status-msg";
+      goToScene(5);
+      await saveCheckpoint("chapter_4_vibe_and_note_saved");
+    });
+
+    // Chapter 5 final confirmation save
+    const finalConfirmBtn = document.getElementById("finalConfirmBtn");
+    const statusMsg = document.getElementById("statusMsg");
+
+    finalConfirmBtn.addEventListener("click", async () => {
+      finalConfirmBtn.disabled = true;
+      finalConfirmBtn.textContent = "Saving...";
+      statusMsg.textContent = "";
+      statusMsg.className = "status-msg";
+
+      const ok = await saveCheckpoint("chapter_5_final_locked_in");
+      if (ok) {
+        statusMsg.textContent = `All saved! Date locked in starting at ${state.firstSpot} 🥰`;
+        statusMsg.classList.add("success");
+        finalConfirmBtn.textContent = "Locked In ✓";
+      } else {
+        statusMsg.textContent = "Could not reach Formspree just now — tap again to retry.";
+        statusMsg.classList.add("error");
+        finalConfirmBtn.disabled = false;
+        finalConfirmBtn.textContent = "Lock It In ✨";
+      }
+    });
+
+    // Ambient floating hearts
+    const heartsContainer = document.getElementById("floatingHearts");
+    const heartSymbols = ["💗", "✨", "🫶", "🌸", "💫"];
+    for (let i = 0; i < 14; i++) {
+      const span = document.createElement("span");
+      span.className = "heart-particle";
+      span.textContent = heartSymbols[i % heartSymbols.length];
+      span.style.left = `${(i * 7.3) % 96}%`;
+      span.style.animationDuration = `${8 + (i % 6) * 2.2}s`;
+      span.style.animationDelay = `${(i % 5) * -1.8}s`;
+      heartsContainer.appendChild(span);
+    }
+  </script>
+</body>
+</html>
